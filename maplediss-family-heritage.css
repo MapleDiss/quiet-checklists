@@ -1,0 +1,186 @@
+/* MapleDiss WebXDC family design system — Heritage theme
+   Shared palette, typography and common controls.
+   App-specific layout belongs in the app's own stylesheet. */
+
+:root {
+  color-scheme: dark;
+
+  --family-canvas: #0d0b09;
+  --family-canvas-soft: #15110d;
+  --family-surface: #1d1712;
+  --family-surface-raised: #241d16;
+  --family-surface-high: #2c231a;
+
+  --family-text: #f2eadf;
+  --family-text-strong: #fff4df;
+  --family-text-muted: #b7a99a;
+  --family-text-faint: #75685d;
+
+  --family-rule: #4b3d31;
+  --family-accent: #c89b5f;
+  --family-accent-strong: #f1c27d;
+  --family-accent-muted: #8c6539;
+  --family-accent-wash: rgba(200, 155, 95, 0.14);
+  --family-highlight: rgba(241, 194, 125, 0.28);
+
+  --family-danger-surface: #4b2522;
+  --family-scrim: rgba(0, 0, 0, 0.66);
+  --family-shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.22);
+  --family-shadow-card: 0 12px 30px rgba(0, 0, 0, 0.28);
+  --family-shadow-dialog: 0 20px 45px rgba(0, 0, 0, 0.55);
+
+  --family-font-reading: "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, Georgia, "Times New Roman", serif;
+  --family-font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --family-radius-small: 8px;
+  --family-radius-medium: 12px;
+  --family-radius-large: 16px;
+  --family-tap-size: 42px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--family-canvas);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--family-text);
+  font-family: var(--family-font-reading);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--family-accent-strong);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(241, 194, 125, 0.65);
+}
+
+a:hover,
+a:focus-visible {
+  color: #ffe0ac;
+  border-bottom-style: solid;
+  outline: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--family-accent);
+}
+
+/* Shared quiet, outlined button */
+.family-button,
+button {
+  appearance: none;
+  background: linear-gradient(180deg, #34291e 0%, #281f17 100%);
+  border: 1px solid rgba(200, 155, 95, 0.42);
+  border-radius: 999px;
+  box-shadow: var(--family-shadow-soft);
+  color: var(--family-text-strong);
+  cursor: pointer;
+  font-family: var(--family-font-ui);
+  font-size: 15px;
+  line-height: 1.2;
+  min-height: 38px;
+  padding: 7px 14px;
+}
+
+.family-button:hover,
+.family-button:focus-visible,
+button:hover,
+button:focus-visible {
+  background: linear-gradient(180deg, #413326 0%, #30251b 100%);
+  border-color: rgba(241, 194, 125, 0.62);
+  outline: none;
+}
+
+.family-button:active,
+button:active {
+  transform: translateY(1px);
+}
+
+.family-button:disabled,
+button:disabled {
+  background: #211c17;
+  border-color: #3b332b;
+  box-shadow: none;
+  color: #74685d;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Shared icon button */
+.family-icon-button,
+.icon-close-button {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(200, 155, 95, 0.24);
+  border-radius: 999px;
+  box-shadow: none;
+  color: var(--family-accent-strong);
+  display: inline-flex;
+  justify-content: center;
+  min-height: var(--family-tap-size);
+  min-width: var(--family-tap-size);
+  padding: 6px;
+}
+
+.family-icon-button:hover,
+.family-icon-button:focus-visible,
+.icon-close-button:hover,
+.icon-close-button:focus-visible {
+  background: var(--family-accent-wash);
+}
+
+/* Shared field */
+.family-field {
+  background: rgba(21, 17, 13, 0.94);
+  border: 1px solid rgba(200, 155, 95, 0.32);
+  border-radius: var(--family-radius-medium);
+  color: var(--family-text);
+  outline: none;
+}
+
+.family-field:focus {
+  border-color: rgba(241, 194, 125, 0.68);
+  box-shadow: 0 0 0 3px var(--family-accent-wash);
+}
+
+/* Shared panel/dialog primitives */
+.family-panel {
+  background: linear-gradient(180deg, var(--family-surface-raised), var(--family-surface));
+  border: 1px solid rgba(200, 155, 95, 0.30);
+  border-radius: var(--family-radius-large);
+  box-shadow: var(--family-shadow-dialog);
+  color: var(--family-text);
+}
+
+.family-section-label {
+  color: var(--family-text-muted);
+  font-family: var(--family-font-ui);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+::selection {
+  background: var(--family-highlight);
+  color: var(--family-text-strong);
+}

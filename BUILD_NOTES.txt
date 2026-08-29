@@ -1,0 +1,48 @@
+Quiet Checklists 1.18
+
+Final optimized release build.
+
+Version 1.17 remains the functional baseline. Version 1.18 retains that behavior while
+optimizing the production build. The public-release package also adds the GitHub project
+URL to manifest.toml and the Help/About project information; checklist behavior and data
+schemas are unchanged.
+
+Production optimization:
+- Transpiles the readable JavaScript to ES2017 with TypeScript, retaining the older-WebView compatibility hardening from 1.16/1.17.
+- Removes comments and insignificant JavaScript whitespace.
+- Verifies the compact JavaScript produces the same Acorn AST as the transpiled baseline before packaging.
+- Conservatively minifies CSS while preserving strings and calc/operator spacing.
+- Shortens production-only CSS custom-property names, structural class names, static DOM identifiers and internal data attributes.
+- Leaves storage keys, backup schema, WebXDC synchronization schema, user data and visible behavior unchanged.
+- Uses deterministic Zopfli-compatible ZIP compression.
+
+Release behavior retained from 1.17:
+- Multiple personal and selectively shared checklists.
+- Compact view by default.
+- Sections, item details, priorities, due dates and overdue marking.
+- Bulk item entry, add-at-top/add-at-bottom preference, search and display controls.
+- Long-press item reordering and long-press front-screen checklist reordering.
+- Pinned lists remain at the top and reorder only within the pinned group.
+- Archive, duplicate, reset, clear-completed, move/copy and undo.
+- Text export follows the on-screen item/completion order.
+- Whole-app JSON backup/restore with restored lists intentionally personal.
+- Explicit restore instructions explaining how to re-enable sharing/sync after restore.
+- Operation-based shared synchronization with batching, retry queue, recovery checkpoints, gap repair and deletion tombstones.
+- Shared-state detachment on the current device through Edit checklist.
+- Generic WebXDC sharing Help, including private self-space/multi-device guidance and group-sharing warning.
+- Full Help, shortened Quiet-series About text and Unlicense.
+- No native alert(), confirm() or prompt() dialogs.
+- FileReader fallback for older iPhone/WebView backup import support.
+
+Build requirements:
+- TypeScript compiler (tsc)
+- Node.js
+- Python 3
+- Acorn for the optimized JavaScript pass. build.sh looks for a normal acorn install and the copy bundled with a global ts-node installation. If Acorn is unavailable, the build stops rather than silently producing an unverified optimized file.
+- Python zopfli is used when available, with standard DEFLATE as a functional fallback.
+
+The XDC contains only manifest.toml, index.html and the optimized 128x128 icon.
+The WebXDC host supplies webxdc.js at runtime.
+
+Release metadata:
+- manifest.toml includes source_code_url for https://github.com/MapleDiss/quiet-checklists
